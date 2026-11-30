@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+ name: sre-gitops-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sre-gitops-demo
+
+  template:
+    metadata: 
+     labels:
+       app: sre-gitops-demo
+
+    spec:
+      containers:
+        - name: sre-gitops-demo
+          image: puneet117/sre-gitops-demo:64a5db661915e54d8856dee55f8b910d4bb86ec0
+          ports: 
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+
