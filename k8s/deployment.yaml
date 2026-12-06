@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sre-gitops-demo
-          image: puneet117/sre-gitops-demo:e7a9ad62b80fd07bf17d57bb1d19edfd474a2a2e
+          image: puneet117/sre-gitops-demo:be636d105a700525855dd72c0c035522538c5478
           ports: 
             - containerPort: 8080
           readinessProbe:
