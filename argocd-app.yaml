@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sre-gitops-demo
+  namespace: argocd
+spec:
+  project: default
+  
+  # Where the Kubernetes manifests/Helm charts live
+  
+  source: 
+   repoURL: https://github.com/puneetjha-cloud/sre-gitops-demo.git
+   targetRevision: main
+   path: k8s
+     
+     # Target cluster and namespace 
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+   
+      # Automated sync settings
+  syncPolicy:
+    automated:
+      prune: true      # Deletes resources no longer in Git
+      selfHeal: true   # Reverts manual changes made directly in the cluster
