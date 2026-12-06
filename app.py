@@ -6,7 +6,7 @@ class HealthHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-type", "text/plain")
             self.end_headers()
-            self.wfile.write(b"OK - Service is Healthy\n")
+            self.wfile.write(b"OK - Service is Healthy v2 (GitOps Live!)\n")
         else:
             self.send_response(404)
             self.end_headers()
@@ -15,3 +15,4 @@ if __name__ == "__main__":
     server = HTTPServer(("0.0.0.0", 8080), HealthHandler)
     print("Server running on port 8080...")
     server.serve_forever()
+
