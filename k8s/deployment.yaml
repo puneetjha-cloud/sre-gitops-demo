@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sre-gitops-demo
-          image: {{ secrets.DOCKERHUB_USERNAME }}/sre-gitops-demo:f45c0f177fbdb8439f7d296c663158cc20b048cc
+          image: puneet117/sre-gitops-demo:e7a9ad62b80fd07bf17d57bb1d19edfd474a2a2e
           ports: 
             - containerPort: 8080
           readinessProbe:
